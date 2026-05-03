@@ -1,0 +1,36 @@
+import api from './api';
+
+export const mentorService = {
+    getAllMentors: (expertise = '') => {
+        const params = expertise ? `?expertise=${expertise}` : '';
+        return api.get(`/mentors${params}`);
+    },
+
+    getMentor: (id) => api.get(`/mentors/${id}`),
+
+    registerAsMentor: (data) => api.post('/mentors/register', data),
+
+    aiMatch: (data) => api.post('/mentors/match', data),
+
+    requestMentor: (mentorId, data) => api.post(`/mentors/${mentorId}/request`, data),
+
+    getMyRequests: () => api.get('/mentors/my-requests'),
+
+    updateRequestStatus: (matchId, status) => api.put(`/mentors/requests/${matchId}`, { status }),
+
+    rateMentor: (mentorId, score, review) => api.post(`/mentors/${mentorId}/rate`, { score, review })
+};
+
+export const adminMentorService = {
+    getAllMentors: () => api.get('/admin/mentors'),
+
+    updateMentor: (id, data) => api.put(`/admin/mentors/${id}`, data),
+
+    createMentor: (data) => api.post('/admin/mentors', data),
+
+    deleteMentor: (id) => api.delete(`/admin/mentors/${id}`),
+
+    verifyMentor: (id) => api.put(`/admin/mentors/${id}/verify`),
+
+    setAvailability: (id, availability) => api.put(`/admin/mentors/${id}/availability`, { availability })
+};
